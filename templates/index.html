@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>Sentiment Analyzer</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>تحليل المشاعر</h1>
+    <p class="subtitle">اكتب أي نص وسيتم تحليله مباشرة</p>
+
+    <textarea id="text" placeholder="اكتب النص هنا..."></textarea>
+
+    <button onclick="analyze()">تحليل</button>
+
+    <div id="loader" class="loader hidden"></div>
+
+    <div class="result-box">
+        <h3>النتيجة:</h3>
+        <div id="result">---</div>
+    </div>
+
+</div>
+
+<script>
+async function analyze() {
+    const text = document.getElementById("text").value;
+
+    const resultBox = document.getElementById("result");
+    const loader = document.getElementById("loader");
+
+    resultBox.innerText = "---";
+    resultBox.className = "";
+
+    loader.classList.remove("hidden");
+
+    const res = await fetch("/analyze", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ text })
+    });
+
+    const data = await res.json();
+
+    loader.classList.add("hidden");
+
+    const sentiment = (data.sentiment || "Error").toLowerCase();
+
+    resultBox.innerText = sentiment;
+
+    if (sentiment.includes("positive")) {
+        resultBox.className = "positive";
+    } else if (sentiment.includes("negative")) {
+        resultBox.className = "negative";
+    } else {
+        resultBox.className = "neutral";
+    }
+}
+</script>
+
+</body>
+</html>
