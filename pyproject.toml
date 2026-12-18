@@ -1,0 +1,17 @@
+[project]
+name = "gemini-sentiment-analyzer"
+version = "2.0.0"
+description = "Arabic & English sentiment analysis web app powered by Google Gemini structured output."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

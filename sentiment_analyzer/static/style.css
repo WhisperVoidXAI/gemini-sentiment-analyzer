@@ -1,0 +1,91 @@
+:root {
+    --bg: #0f172a;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --primary: #4f46e5;
+    --positive: #16a34a;
+    --negative: #dc2626;
+    --neutral: #64748b;
+    --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    font-family: "Segoe UI", Tahoma, system-ui, sans-serif;
+    background: radial-gradient(circle at top, #1e293b, var(--bg));
+    color: var(--text);
+}
+
+.card {
+    width: min(720px, 100%);
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 32px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+h1 { margin: 0 0 6px; font-size: 1.8rem; }
+.subtitle { margin: 0 0 22px; color: var(--muted); }
+.muted { color: var(--muted); font-size: 0.9rem; }
+
+textarea {
+    width: 100%;
+    min-height: 160px;
+    padding: 14px;
+    font: inherit;
+    font-size: 1rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    resize: vertical;
+}
+
+textarea:focus { outline: 2px solid var(--primary); border-color: transparent; }
+
+.row { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; }
+
+button {
+    padding: 11px 22px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--primary);
+    color: #fff;
+    font: inherit;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+button:disabled { opacity: 0.6; cursor: progress; }
+button.loading::after { content: " …"; }
+kbd { font-size: 0.7rem; opacity: 0.75; margin-inline-start: 6px; }
+
+.result { margin-top: 24px; padding: 18px; border-radius: 10px; background: #f8fafc; }
+.label-row { display: flex; justify-content: space-between; align-items: center; }
+
+.badge { font-size: 1.3rem; font-weight: 700; }
+.badge.positive { color: var(--positive); }
+.badge.negative { color: var(--negative); }
+.badge.neutral { color: var(--neutral); }
+
+.meter { height: 10px; margin: 12px 0; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
+.meter div { height: 100%; width: 0; transition: width 0.4s ease; }
+.meter div.positive { background: var(--positive); }
+.meter div.negative { background: var(--negative); }
+.meter div.neutral { background: var(--neutral); }
+
+.error { margin-top: 18px; padding: 12px; border-radius: 10px; background: #fef2f2; color: var(--negative); }
+.hidden { display: none; }
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+}

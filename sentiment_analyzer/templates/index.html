@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>محلل المشاعر · Sentiment Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<main class="card">
+    <header>
+        <h1>محلل المشاعر</h1>
+        <p class="subtitle">اكتب نصًا بالعربية أو الإنجليزية وسيصنّفه Gemini إلى إيجابي أو سلبي أو محايد.</p>
+    </header>
+
+    <form id="form" novalidate>
+        <label for="text" class="visually-hidden">النص</label>
+        <textarea id="text" maxlength="5000" placeholder="مثال: الخدمة كانت رائعة والتوصيل سريع جدًا" required></textarea>
+        <div class="row">
+            <span id="counter" class="muted">0 / 5000</span>
+            <button id="submit" type="submit">تحليل <kbd>Ctrl ↵</kbd></button>
+        </div>
+    </form>
+
+    <section id="result" class="result hidden" aria-live="polite">
+        <div class="label-row">
+            <span id="badge" class="badge"></span>
+            <span id="confidence-text" class="muted"></span>
+        </div>
+        <div class="meter"><div id="meter-fill"></div></div>
+        <p id="explanation"></p>
+    </section>
+
+    <p id="error" class="error hidden" role="alert"></p>
+</main>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
